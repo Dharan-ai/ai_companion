@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-paper: #eef0ea;
+  --color-paper-line: #dfe3d8;
+  --color-ink: #1f2a24;
+  --color-ink-soft: #4d5c52;
+  --color-surface: #ffffff;
+  --color-panel: #16261f;
+  --color-panel-soft: #1f362b;
+  --color-marker: #2f7a5e;
+  --color-marker-dark: #235c47;
+  --color-ochre: #c77d3b;
+  --color-ochre-soft: #f1ddc4;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.notebook-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 34px,
+    var(--color-paper-line) 34px,
+    var(--color-paper-line) 35px
+  );
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.15);
+  border-radius: 999px;
+}
+
+@keyframes tab-pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.tab-pop {
+  animation: tab-pop 0.18s ease-out;
+}
